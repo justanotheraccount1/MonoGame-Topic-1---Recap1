@@ -76,7 +76,7 @@ namespace MonoGame_Topic_1___Recap
             _spriteBatch.Begin();
             _spriteBatch.Draw(bgTexture, bgRect, Color.White);
             _spriteBatch.Draw(shipTexture, shipRect, Color.White);
-            _spriteBatch.Draw(shipTexture, shipRect, null, Color.White, 4f, new Vector2(0,0), SpriteEffects.None, 2f);
+            _spriteBatch.Draw(shipTexture, shipRect, null, Color.White, 4f, new Vector2(0,0), SpriteEffects.None, 1f);
             _spriteBatch.DrawString(titleFont, "Space", new Vector2(300, 10), Color.Yellow);
             _spriteBatch.DrawString(titleFont, "Live long and prosper", new Vector2(75, 300), Color.White);
 
