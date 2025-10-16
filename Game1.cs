@@ -1,6 +1,8 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using System;
+using System.Collections.Generic;
 using System.ComponentModel.Design.Serialization;
 
 namespace MonoGame_Topic_1___Recap
@@ -15,6 +17,11 @@ namespace MonoGame_Topic_1___Recap
         Texture2D shipTexture;
         Rectangle shipRect;
 
+        List<Texture2D> shipTextures;
+
+        Random generator;
+
+
         Rectangle window;
         SpriteFont titleFont;
         public Game1()
@@ -27,13 +34,17 @@ namespace MonoGame_Topic_1___Recap
         protected override void Initialize()
         {
             // TODO: Add your initialization logic here
+            generator = new Random();
             Window.Title = "Content, Scaling and Text";
             window = new Rectangle(0, 0, 800, 500);
             _graphics.PreferredBackBufferWidth = window.Width;
             _graphics.PreferredBackBufferHeight = window.Height;
             _graphics.ApplyChanges();
-            shipRect = new Rectangle(10, 10, 75, 100);
+            shipRect = new Rectangle((generator.Next(725)), generator.Next(400), 75, 100);
             bgRect = window;
+
+            shipTextures = new List<Texture2D>();
+
             base.Initialize();
         }
 
@@ -41,7 +52,11 @@ namespace MonoGame_Topic_1___Recap
         {
             _spriteBatch = new SpriteBatch(GraphicsDevice);
             bgTexture = Content.Load<Texture2D>("Images/space_background");
-            shipTexture = Content.Load<Texture2D>("Images/enterprise_1");
+            for (int i = 1; i <= 5; i++)
+            {
+                shipTextures.Add(Content.Load<Texture2D>($"Images/enterprise_{i}"));
+            }
+            shipTexture = shipTextures[generator.Next(shipTextures.Count)];
             titleFont = Content.Load<SpriteFont>("Fonts/TitleFont");
         }
 
@@ -61,8 +76,9 @@ namespace MonoGame_Topic_1___Recap
             _spriteBatch.Begin();
             _spriteBatch.Draw(bgTexture, bgRect, Color.White);
             _spriteBatch.Draw(shipTexture, shipRect, Color.White);
+            _spriteBatch.Draw(shipTexture, shipRect, null, Color.White, 4f, new Vector2(0,0), SpriteEffects.None, 2f);
             _spriteBatch.DrawString(titleFont, "Space", new Vector2(300, 10), Color.Yellow);
-            _spriteBatch.DrawString(titleFont, "Live long and prosper", new Vector2(100, 300), Color.White);
+            _spriteBatch.DrawString(titleFont, "Live long and prosper", new Vector2(75, 300), Color.White);
 
 
             _spriteBatch.End();
