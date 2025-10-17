@@ -21,6 +21,7 @@ namespace MonoGame_Topic_1___Recap
 
         Random generator;
 
+        float titleFade;
 
         Rectangle window;
         SpriteFont titleFont;
@@ -42,6 +43,7 @@ namespace MonoGame_Topic_1___Recap
             _graphics.ApplyChanges();
             shipRect = new Rectangle((generator.Next(725)), generator.Next(400), 75, 100);
             bgRect = window;
+            titleFade = 0f;
 
             shipTextures = new List<Texture2D>();
 
@@ -66,7 +68,12 @@ namespace MonoGame_Topic_1___Recap
                 Exit();
 
             // TODO: Add your update logic here
+            titleFade += 0.005f;
 
+            if (titleFade >= 1f)
+            {
+                titleFade = 1f;
+            }
             base.Update(gameTime);
         }
 
@@ -76,8 +83,8 @@ namespace MonoGame_Topic_1___Recap
             _spriteBatch.Begin();
             _spriteBatch.Draw(bgTexture, bgRect, Color.White);
             _spriteBatch.Draw(shipTexture, shipRect, Color.White);
-            _spriteBatch.Draw(shipTexture, shipRect, null, Color.White, 4f, new Vector2(0,0), SpriteEffects.None, 1f);
-            _spriteBatch.DrawString(titleFont, "Space", new Vector2(300, 10), Color.Yellow);
+            _spriteBatch.Draw(shipTexture, shipRect, null, Color.White * 0.1f, 3.14f, new Vector2(0,0), SpriteEffects.None, 1f);
+            _spriteBatch.DrawString(titleFont, "Space", new Vector2(300, 10), Color.Yellow * titleFade);
             _spriteBatch.DrawString(titleFont, "Live long and prosper", new Vector2(75, 300), Color.White);
 
 
